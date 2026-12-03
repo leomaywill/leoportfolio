@@ -1,0 +1,260 @@
+
+/*-- CSS Reset --*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+   margin: 0;
+   padding: 0;
+   border: 0;
+   font-size: 100%;
+   font: inherit;
+   vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+   display: block;
+}
+body {
+   line-height: 1;
+}
+ol, ul {
+   list-style: none;
+}
+blockquote, q {
+   quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+   content: '';
+   content: none;
+}
+table {
+   border-collapse: collapse;
+   border-spacing: 0;
+}
+/*-- CSS Reset End --*/
+
+/* --- NAVIGATION --- */
+
+.logo {
+    width: 40px;
+    height: 40px;
+    background-image: url('/images/logonobgone.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+}
+
+.logo:hover {
+    background-image: url('/images/logonobgtwo.png');
+}
+
+nav {
+  top: 0;
+    background-color: #1E1E1E;
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.2);
+    position: fixed;
+    width: 100%;
+    z-index: 3;
+
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    background-color: #1E1E1E;
+}
+
+nav li a {
+    display: block;
+    padding: 20px 40px;
+    text-decoration: none;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.active {
+    background-color: #1E1E1E;
+    color: #FFC000;
+}
+
+nav li a:hover,
+nav .menu-btn:hover {
+    color: #FFC000;
+}
+
+nav .logo {
+    display: block;
+    float: left;
+    font-size: 2em;
+    padding: 10px 40px 10px 40px;
+    text-decoration: none;
+}
+
+/* MENU */
+
+nav .menu {
+    clear: both;
+    max-height: 0;
+    transition: max-height .2s ease-out;
+}
+
+/* MENU ICON */
+
+nav .menu-icon {
+    cursor: pointer;
+    display: inline-block;
+    float: right;
+    padding: 28px 40px;
+    position: relative;
+    user-select: none;
+}
+
+nav .menu-icon .navicon {
+    background: #FFFFFF;
+    display: block;
+    height: 4px;
+    position: relative;
+    transition: background .2s ease-out;
+    width: 24px;
+}
+
+nav .menu-icon .navicon:before,
+nav .menu-icon .navicon:after {
+    background: #FFFFFF;
+    content: '';
+    display: block;
+    height: 100%;
+    position: absolute;
+    transition: all .2s ease-out;
+    width: 100%;
+}
+
+nav .menu-icon .navicon:before {
+    top: 8px;
+}
+
+nav .menu-icon .navicon:after {
+    top: -8px;
+}
+
+/* MENU btn */
+
+nav .menu-btn {
+    display: none;
+}
+
+nav .menu-btn:checked~.menu {
+    max-height: 240px;
+}
+
+nav .menu-btn:checked~.menu-icon .navicon {
+    background: transparent;
+}
+
+nav .menu-btn:checked~.menu-icon .navicon:before {
+    transform: rotate(-45deg);
+}
+
+nav .menu-btn:checked~.menu-icon .navicon:after {
+    transform: rotate(45deg);
+}
+
+nav .menu-btn:checked~.menu-icon:not(.steps) .navicon:before,
+nav .menu-btn:checked~.menu-icon:not(.steps) .navicon:after {
+    top: 0;
+}
+
+/* 48em = 768px */
+
+@media (min-width: 48em) {
+    nav li {
+        float: left;
+    }
+
+    nav li a {
+        padding: 22px 40px;
+    }
+
+    nav .menu {
+        clear: none;
+        float: right;
+        max-height: none;
+    }
+
+    nav .menu-icon {
+        display: none;
+    }
+}
+/* --- NAVIGATION END--- */
+
+
+body{
+    background-color: #000000;
+}
+ 
+p{
+    color: #FFFFFF;
+}
+
+
+* {
+    box-sizing: border-box;
+    justify-content: center;
+    margin: 100px auto;
+  }
+  
+
+  .flex-container {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+
+
+  .description {
+    width: 550px;
+    height: 600px;
+    padding: 150px 50px;
+    border: 1px solid blue;
+    box-sizing: border-box;
+    overflow: scroll;
+}
+
+.portrait {
+    width: 550px;
+    height: 600px;
+    border: 1px solid red;
+    box-sizing: border-box;
+    background-image: url("/images/portraitblue.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+
+}
+
+.portrait:hover {
+    background-image: url("/images/portraityellow.png");
+}
+
+  footer {
+    display: flex;
+    justify-content: center;
+    background-color: #1E1E1E;
+    text-align: center;
+    padding: 20px 30px;
+ }

@@ -1,0 +1,430 @@
+/*-- CSS Reset --*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+   margin: 0;
+   padding: 0;
+   border: 0;
+   font-size: 100%;
+   font: inherit;
+   vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+   display: block;
+}
+body {
+   line-height: 1;
+}
+ol, ul {
+   list-style: none;
+}
+blockquote, q {
+   quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+   content: '';
+   content: none;
+}
+table {
+   border-collapse: collapse;
+   border-spacing: 0;
+}
+/*-- CSS Reset End --*/
+
+/* --- NAVIGATION --- */
+
+.logo {
+    width: 40px;
+    height: 40px;
+    background-image: url('/images/logonobgone.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+}
+
+.logo:hover {
+    background-image: url('/images/logonobgtwo.png');
+}
+
+nav {
+  top: 0;
+    background-color: #1E1E1E;
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.2);
+    position: fixed;
+    width: 100%;
+    z-index: 3;
+
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    background-color: #1E1E1E;
+}
+
+nav li a {
+    display: block;
+    padding: 20px 40px;
+    text-decoration: none;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.active {
+    background-color: #1E1E1E;
+    color: #FFC000;
+}
+
+nav li a:hover,
+nav .menu-btn:hover {
+    color: #FFC000;
+}
+
+nav .logo {
+    display: block;
+    float: left;
+    font-size: 2em;
+    padding: 10px 40px 10px 40px;
+    text-decoration: none;
+}
+
+/* MENU */
+
+nav .menu {
+    clear: both;
+    max-height: 0;
+    transition: max-height .2s ease-out;
+}
+
+/* MENU ICON */
+
+nav .menu-icon {
+    cursor: pointer;
+    display: inline-block;
+    float: right;
+    padding: 28px 40px;
+    position: relative;
+    user-select: none;
+}
+
+nav .menu-icon .navicon {
+    background: #FFFFFF;
+    display: block;
+    height: 4px;
+    position: relative;
+    transition: background .2s ease-out;
+    width: 24px;
+}
+
+nav .menu-icon .navicon:before,
+nav .menu-icon .navicon:after {
+    background: #FFFFFF;
+    content: '';
+    display: block;
+    height: 100%;
+    position: absolute;
+    transition: all .2s ease-out;
+    width: 100%;
+}
+
+nav .menu-icon .navicon:before {
+    top: 8px;
+}
+
+nav .menu-icon .navicon:after {
+    top: -8px;
+}
+
+/* MENU btn */
+
+nav .menu-btn {
+    display: none;
+}
+
+nav .menu-btn:checked~.menu {
+    max-height: 240px;
+}
+
+nav .menu-btn:checked~.menu-icon .navicon {
+    background: transparent;
+}
+
+nav .menu-btn:checked~.menu-icon .navicon:before {
+    transform: rotate(-45deg);
+}
+
+nav .menu-btn:checked~.menu-icon .navicon:after {
+    transform: rotate(45deg);
+}
+
+nav .menu-btn:checked~.menu-icon:not(.steps) .navicon:before,
+nav .menu-btn:checked~.menu-icon:not(.steps) .navicon:after {
+    top: 0;
+}
+
+/* 48em = 768px */
+
+@media (min-width: 48em) {
+    nav li {
+        float: left;
+    }
+
+    nav li a {
+        padding: 22px 40px;
+    }
+
+    nav .menu {
+        clear: none;
+        float: right;
+        max-height: none;
+    }
+
+    nav .menu-icon {
+        display: none;
+    }
+}
+/* --- NAVIGATION END--- */
+
+body{
+    background-color: #000000;
+    text-align: center;
+    color:#FFFFFF;
+}
+ 
+p{
+    color: #FFFFFF;
+}
+
+
+* {
+    box-sizing: border-box;
+    justify-content: center;
+  }
+  
+  /*-- IMAGE GALLERY--*/
+  div.gallery {
+    display: flex;
+    position: relative;
+    object-fit: cover;
+    margin: 100px auto;
+  }
+
+   .artworkbox{
+    display: flex;
+    flex-wrap: wrap;
+    border: 1px solid red;
+    width: 90%;
+    height:90%;
+  }
+  
+  div.gallery-item {
+    margin: 5px;
+    width: calc(25% - 20px);
+  }
+  
+  div.gallery-item:hover {
+    border: 2px solid #FFC000;
+    border-radius: 10px;
+  }
+
+  div.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    overflow: hidden;
+    object-position: center;
+    border-radius: 10px;
+    transition: all .3s ease-in-out;
+  }
+
+  div.gallery-item img:hover {
+    transform: scale(1);
+    overflow: hidden;
+  }
+  
+  div.gallery-item div.desc {
+    padding: 15px;
+    text-align: center;
+  }
+  /*-- IMAGE GALLERY END--*/
+
+  @media only screen and (max-width: 768px) {
+    div.gallery-item {
+      width: calc(50% - 20px);
+    }
+  }
+  
+  @media only screen and (max-width: 480px) {
+    div.gallery-item {
+      width: calc(100% - 20px);
+    }
+  }
+
+  /*ul.image {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  li.image {
+    height: 40vh;
+    flex-grow: 1;
+  }
+  
+  
+  img {
+    max-height: 50%;
+    min-width: 50%;
+    object-fit: cover;
+    vertical-align: bottom;
+  }
+  
+   /*Portrait*/
+
+  /*@media (max-aspect-ratio: 1/1) {
+    li {
+        height: 30vh;
+    }
+  }*/
+  
+  /* Short screens*/
+  
+  /*@media (max-height: 480px) {
+    li {
+      height: 80vh;
+    }
+  }
+  
+  /* Smaller screens in portrait*/
+  
+  /*@media (max-aspect-ratio: 1/1) and (max-width: 480px) {
+    ul {
+      flex-direction: row;
+    }
+  
+    li {
+      height: auto;
+      width: 100%;
+    }
+    img {
+      width: 100%;
+      max-height: 75vh;
+      min-width: 0;
+    }
+  }
+
+  li:last-child {
+    flex-grow: 10;
+  }*/
+
+
+  /* Style the Image Used to Trigger the Modal */
+#myImg {
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#myImg:hover {opacity: 0.7;}
+
+/* The Modal (background) */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  padding-top: 100px; /* Location of the box */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.9); /* Black w/ opacity */
+}
+
+/* Modal Content (Image) */
+.modal-content {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 700px;
+}
+
+/* Caption of Modal Image (Image Text) - Same Width as the Image */
+#caption {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 700px;
+  text-align: center;
+  color: #ccc;
+  padding: 10px 0;
+  height: 150px;
+}
+
+/* Add Animation - Zoom in the Modal */
+.modal-content, #caption {
+  animation-name: zoom;
+  animation-duration: 0.6s;
+}
+
+@keyframes zoom {
+  from {transform:scale(0)}
+  to {transform:scale(1)}
+}
+
+/* The Close Button */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 35px;
+  color: #f1f1f1;
+  font-size: 40px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.close:hover,
+.close:focus {
+  color: #bbb;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 100% Image Width on Smaller Screens */
+@media only screen and (max-width: 700px){
+  .modal-content {
+    width: 100%;
+  }
+}
+
+p{
+    color: #FFFFFF;
+}
+
+/*FOOTER START*/
+  footer {
+    display: flex;
+    justify-content: center;
+    background-color: #1E1E1E;
+    text-align: center;
+    padding: 20px 30px;
+  position:sticky;
+
+ }
+/*FOOTER END*/
